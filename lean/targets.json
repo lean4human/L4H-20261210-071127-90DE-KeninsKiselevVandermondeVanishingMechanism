@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071127-90DE-KeninsKiselevVandermondeVanishingMechanism",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Explain why the determinant vanishes in each case by exhibiting a nontrivial combination of rows that evaluates to zero at every column point.\n\n1. If $n_1=m_1=0$, show that $F(v_\\beta)=0$ for every $\\beta\\in I$.\n2. If $|n|=|m|$ and $n_1=m_1$, find $a,b\\in K$ with $(a,b)\\ne(0,0)$ such that $(aF+bG)(v_\\beta)=0$ for every $\\beta\\in I$.",
+          "title": "Ķēniņš–Kiselev Problem 2 on vanishing of generalized Vandermonde determinants",
+          "value": "The row relations explain determinant vanishing for two replacements uniformly in the dimension and the differential order."
+        },
+        "zh": {
+          "statement": "对下列两种情形分别给出一个非平凡的行线性组合，使它在每个列点上的值均为零，从而解释行列式为何消失。\n\n1. 若 $n_1=m_1=0$，证明对每个 $\\beta\\in I$ 有 $F(v_\\beta)=0$。\n2. 若 $|n|=|m|$ 且 $n_1=m_1$，求 $a,b\\in K$，使 $(a,b)\\ne(0,0)$ 且对每个 $\\beta\\in I$ 有 $(aF+bG)(v_\\beta)=0$。",
+          "title": "Ķēniņš 与 Kiselev 的问题 2：广义 Vandermonde 行列式的消失机制",
+          "value": "这两个行线性关系对任意指定范围内的维数和微分阶数，解释两列替换后的行列式为何消失。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Markuss G. Ķēniņš",
+          "Arthemy V. Kiselev"
+        ],
+        "locator": "arXiv:2605.27305v2, §2.3, Problem 2(i)–(ii), printed and PDF pp. 26–27, immediately after Eq. (52), including footnote 16.",
+        "path": "README.md",
+        "prior_credit": "Ķēniņš and Kiselev pose Problem 2 and prove Eq. (52), which gives both vanishing claims. Their Proposition 9(iii) explains case (i) by a degree deficiency. Their Theorems 7 and 13 give the two coordinate functionals for the omitted columns $0$ and $e_1$, represented by $G$ and $F$ up to normalization. Case (i) forces the $F$ coordinate to vanish and case (ii) gives equal pairs of coordinates. This yields the two row relations requested here.",
+        "revision": "82e55c14868b4a40813879909ec3a7c121dbb921",
+        "sha256": "658732b3229008d20426355859a014699e8fdb1d7a13304b3766e780af677c20"
+      },
+      "state": "preparing",
+      "target_digest": "0e20fe08fcdc35013d5bae80a17fda91a8f6fdc62c263f973112ef5bab103265"
+    }
+  }
 }
