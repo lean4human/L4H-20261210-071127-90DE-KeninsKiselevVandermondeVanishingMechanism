@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest permitted pair d = 2, k = 1 is included. Both named fields have characteristic zero.",
+      "clause": "fields-dimension-and-order",
+      "conclusion": "For each permitted d and k the implication pair is asserted over both the reals and the complex numbers.",
+      "definitions": "Lean uses Fin d to index each exponent vector. The top-level conjunction instantiates the field separately as ℝ and ℂ.",
+      "dependencies": "Notation 1 on p. 5 names the two fields. Problem 2 on p. 26 gives exactly the dimension and order bounds.",
+      "hypotheses": "The bound 2 ≤ d justifies selection of the first coordinate. The bound 1 ≤ k ensures the first-unit slot belongs to the standard family.",
+      "nonvacuity": "The parameter range contains d = 2, k = 1 and the two fields admit nonzero values for the normalizing integer products.",
+      "quantifiers": "Every dimension and order in the specified range is considered with the complete pair of implications for each field.",
+      "scope_and_credit": "The internal field parameter makes the same definitions available in both fields selected by the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree check includes degree zero and degree exactly k. Coordinates of value zero do not exclude a vector from the indexing set.",
+      "clause": "multi-indices-and-slots",
+      "conclusion": "All vectors with natural entries and total degree at most k index the complete standard family, including both substituted positions.",
+      "definitions": "The sum defining vandermondeTotalDegree is the natural coordinate sum. Fin value zero represents the first coordinate in the paper.",
+      "dependencies": "Notation 1 defines the multi-index convention. Definition 5 and the problem statement select all standard monomials through degree k.",
+      "hypotheses": "The bound on total degree is applied to the indexing slot. Both new exponent vectors are arbitrary, including degrees above k.",
+      "nonvacuity": "For k = 1 the zero and all unit slots already occur. The new points can have greater degree than any of those slots.",
+      "quantifiers": "For each fixed dimension, order and ground field the pair m,n is universal, and the column condition is universal over degree-bounded slots.",
+      "scope_and_credit": "The unrestricted replacement exponents follow the paragraph headed Problem 2. Theorems 7 and 13 allow arbitrary monomial exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal new points and coincidences with retained points preserve the slots because the function changes values attached to the indices.",
+      "clause": "column-replacements",
+      "conclusion": "The zero slot takes m, the first-unit slot takes n and the remaining slots keep their original points, matching q then p in the paper.",
+      "definitions": "The zero test identifies the constant slot. The first-unit test identifies the slot indexed by the exponent of the first variable.",
+      "dependencies": "Problem 2 writes the determinant with m,n followed by the tuples of the remaining standard monomials.",
+      "hypotheses": "Both special slots exist for k at least one. The first-unit slot differs from zero in its first coordinate.",
+      "nonvacuity": "For m = 0 and n = e₁ the function fixes all standard points, which checks the order of the two assignments.",
+      "quantifiers": "For each ordered pair of replacements one function specifies the point of every column in the original indexing set.",
+      "scope_and_credit": "The original authors replace the constant and first-coordinate monomials in Theorem 16 and Problem 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k = 1 the interval is empty and contributes one. The two original slot evaluations still certify independence at this order.",
+      "clause": "row-polynomial-evaluation",
+      "conclusion": "The polynomial expands in monomial rows and evaluation at the column point gives exactly the row combination at that column.",
+      "definitions": "Lean casts the coordinate sum to K. Its evaluation formula multiplies the linear combination of first coordinate and sum minus one by the product from 2 through k.",
+      "dependencies": "Definition 5 Eq. (17) gives the entries. Theorems 7 and 13 give the normalized F and G by substituting at e₁ and zero respectively.",
+      "hypotheses": "The order bound puts the row polynomials in the degree-bounded row basis. Characteristic zero ensures their normalizing evaluations are nonzero.",
+      "nonvacuity": "At e₁ only F contributes, with nonzero value B_k(1). At zero only G contributes, with nonzero value −B_k(0).",
+      "quantifiers": "The evaluation uses one fixed pair a,b at each eligible column, as required for a single row combination.",
+      "scope_and_credit": "The frozen F and G express the source coordinate functions up to scaling. Their span supplies the concrete row dependence allowed by footnote 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 the retained slots are other unit vectors, and the fixed row is the first-coordinate row. Coincident replacements are still covered.",
+      "clause": "case-i-zero-first-coordinate",
+      "conclusion": "F vanishes on both new points by their first coordinate, on retained unit points by the same coordinate, and on higher retained degrees by the product roots.",
+      "definitions": "The first paper coordinate is Lean Fin zero. The scalar coefficients 1 and 0 pick F from the row evaluation definition.",
+      "dependencies": "The authors cite Proposition 9(iii) in Problem 2(i). The first-coordinate degree sum loses one unit relative to the standard set.",
+      "hypotheses": "The antecedent requires n first = 0 and m first = 0 simultaneously, exactly as in Problem 2(i).",
+      "nonvacuity": "Both zero exponents satisfy the antecedent. The selected row combination is nonzero because F(e₁) is a product of nonzero field elements.",
+      "quantifiers": "For every admissible pair in (i), the specific coefficients (1,0) give a relation at every column slot.",
+      "scope_and_credit": "The source authors receive credit for the degree-deficiency argument. Theorems 7 and 13 also give the first-unit coordinate function used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For s = 1 and t = 0 use (1,0). The same argument admits order one, repeated columns and total replacement degrees above k.",
+      "clause": "case-ii-equal-degrees",
+      "conclusion": "At shared total degree s and first coordinate t the new points have the same evaluations. The coefficients (s−1,−t) give cancellation if the pair is nonzero. Otherwise (1,0) works.",
+      "definitions": "Total-degree equality is in ℕ and persists after casting to K. The first-coordinate equality uses the same Fin index on both new exponents.",
+      "dependencies": "Theorems 7 and 13 supply the two coordinate evaluations for arbitrary replacements. The equalities also kill the mixed-degree factor of Eq. (52) in its stated range.",
+      "hypotheses": "The two equalities are exactly those stated in the prose of (ii). The printed subscript on the second coordinate-degree operator is read as 1.",
+      "nonvacuity": "At d = 3 and k = 1 the distinct n = (1,1,0) and m = (1,0,1) satisfy (ii) with nonzero first coordinate. Independence of F and G ensures nontriviality.",
+      "quantifiers": "For every m,n satisfying the two equalities, there exists one coefficient pair before the universal quantifier over column slots.",
+      "scope_and_credit": "The determinant factor and single-replacement formulas are due to Ķēniņš and Kiselev. The manuscript gives the consequent row relation for Problem 2(ii).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2d81dc383ea647ce7ea403a9be4cce02f19c6bb08977c97f36ad0486e0508b2f",
+  "repository": "lean4human/L4H-20261210-071127-90DE-KeninsKiselevVandermondeVanishingMechanism",
+  "reviewer_operation": "site-review-PLhZIMlsOTtmRuiyoBBSjyVR4-MlUcopqoq2IC0VcmI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 2 on pp. 26–27 specifies exactly two replaced standard columns and two antecedents. Footnote 16 explicitly accepts a specific row dependence. Notation 1 and Definition 5 give the fields and complete monomial evaluation matrix. The six exact manuscript excerpts account for the domains, indexing, substitutions, row coefficients, and both implications. In the second implication one coefficient pair must work at every column. Theorem 13 with Theorem 7 supplies the two single-slot coordinate functions over the full replacement range. The separate statement of Theorem 16 restricts the degrees of the new monomials, while Problem 2 explicitly admits arbitrary monomials. The other numbered open problems in the same paper ask separate questions.",
+  "source_digest": "658732b3229008d20426355859a014699e8fdb1d7a13304b3766e780af677c20",
+  "target_id": "proposition"
+}

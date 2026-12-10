@@ -24,6 +24,30 @@
           "value": "这两个行线性关系对任意指定范围内的维数和微分阶数，解释两列替换后的行列式为何消失。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 1 the product is empty and the retained slots are the other unit slots. Replacement points can coincide. If the shared degree is one and shared first coordinate is zero in (ii), F itself is a witness.",
+        "correspondence": {
+          "conclusion": "The first antecedent implies vanishing of F on every column. The second implies existence of a nonzero coefficient pair giving simultaneous vanishing of aF+bG throughout the columns.",
+          "correspondence": "Each bounded Lean slot maps to its paper column after the two substitutions. Evaluating vandermondeRowValue there evaluates the polynomial with the same coefficients, and its monomial coefficients determine the claimed row relation.",
+          "definitions": "Notation 1 gives the real and complex ground fields. Definition 5 Eq. (17) gives monomial evaluations on exponent vectors. The frozen manuscript defines the two row polynomials from the respective single-slot coordinate functions.",
+          "hypotheses": "The question assumes d at least two and k at least one and permits arbitrary nonnegative monomial exponents. The printed deg_q q is read as the degree of q in the first coordinate, as specified by the prose of (ii).",
+          "reviewer": "site-review-PLhZIMlsOTtmRuiyoBBSjyVR4-MlUcopqoq2IC0VcmI",
+          "scope": "The target covers both clauses for the zero and first-unit slots. Theorem 16 states a degree bound on the new monomials. The full replacement range of Problem 2 is covered by the arbitrary-monomial Theorem 13 together with Theorem 7.",
+          "source_statement": "Problem 2 on pp. 26–27 asks why the determinant of the two-replacement matrix vanishes under (i) and (ii). Footnote 16 accepts a specific dependence among its rows."
+        },
+        "dependencies": "Definition 5 and Theorem 7 identify the monomial evaluation determinant and its falling-factorial form. Theorem 13 Eq. (37) gives the two single-slot coordinate functions. Proposition 9(iii) addresses (i), and Appendix A expands the k = 1 determinant.",
+        "domains": "The dimension and order are naturals satisfying the source lower bounds. The exponent vectors are functions Fin d → ℕ and the coefficient field is separately specialized to ℝ and ℂ.",
+        "evidence": {
+          "audit_sha256": "0ea75a959b145ec458a099a35893d3e03a54634a59a931deb64fcf249d08a579",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2d81dc383ea647ce7ea403a9be4cce02f19c6bb08977c97f36ad0486e0508b2f"
+        },
+        "nonvacuity": "At d = 2 and k = 1 take n = (0,1) and m = (0,0) for (i). At d = 3 and k = 1 take n = (1,1,0) and m = (1,0,1) for (ii) with nonzero first coordinate and total degree exceeding k. Evaluating F and G at the original 0 and e₁ certifies that a nonzero coefficient pair is a nonzero row combination.",
+        "preparer": "site-publication-82e55c14868b4a40813879909ec3a7c121dbb921",
+        "reviewer": "site-review-PLhZIMlsOTtmRuiyoBBSjyVR4-MlUcopqoq2IC0VcmI",
+        "source_sha256": "658732b3229008d20426355859a014699e8fdb1d7a13304b3766e780af677c20",
+        "target_digest": "0e20fe08fcdc35013d5bae80a17fda91a8f6fdc62c263f973112ef5bab103265"
+      },
       "source": {
         "authors": [
           "Markuss G. Ķēniņš",
@@ -35,7 +59,7 @@
         "revision": "82e55c14868b4a40813879909ec3a7c121dbb921",
         "sha256": "658732b3229008d20426355859a014699e8fdb1d7a13304b3766e780af677c20"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0e20fe08fcdc35013d5bae80a17fda91a8f6fdc62c263f973112ef5bab103265"
     }
   }
