@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be $\\mathbb{R}$ or $\\mathbb{C}$, and let $d\\ge 2$ and $k\\ge 1$ be integers.",
+      "id": "fields-dimension-and-order",
+      "lean_fragment": "∀ d k : ℕ, ∀ hd : 2 ≤ d, 1 ≤ k →\n    vandermondeVanishingCases ℝ d k hd ∧ vandermondeVanishingCases ℂ d k hd",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $v\\in\\mathbb{N}_0^d$ write $|v|=\\sum_{i=1}^d v_i$. Set $I=\\{\\alpha\\in\\mathbb{N}_0^d:|\\alpha|\\le k\\}$, and let $e_1=(1,0,\\ldots,0)$. Take arbitrary monomials $p=x^n$ and $q=x^m$ with $n,m\\in\\mathbb{N}_0^d$.",
+      "id": "multi-indices-and-slots",
+      "lean_fragment": "let first : Fin d := ⟨0, lt_of_lt_of_le (by decide : 0 < 2) hd⟩\n  ∀ m n : Fin d → ℕ,\n    let vanishes (a b : K) : Prop :=\n      ∀ slot : Fin d → ℕ, vandermondeTotalDegree slot ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the family of column points indexed by $I$, replace the point $0$ by $m$ and the point $e_1$ by $n$. Retain every other point, so\n$$\nv_0=m,\\qquad v_{e_1}=n,\\qquad v_\\beta=\\beta\\quad(\\beta\\in I\\setminus\\{0,e_1\\}).\n$$",
+      "id": "column-replacements",
+      "lean_fragment": "if slot = (fun _ => 0) then m\n    else if slot = (fun i => if i = first then 1 else 0) then n\n    else slot",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The complete generalized Vandermonde matrix has rows and columns indexed by $I$, with entry $\\prod_{i=1}^d(v_{\\beta,i})^{\\alpha_i}$ in row $\\alpha$ and column $\\beta$. A polynomial in $z=(z_1,\\ldots,z_d)$ of total degree at most $k$ specifies a linear combination of these rows via its monomial coefficients.\n\nPut $S(z)=\\sum_{i=1}^d z_i$ and write\n$$\nB_k(t)=\\prod_{\\ell=2}^k(t-\\ell),\\qquad\nF(z)=z_1 B_k(S(z)),\\qquad G(z)=(S(z)-1)B_k(S(z)).\n$$\nFor $k=1$ the product is $1$. The row combination associated with $aF+bG$ is nontrivial if $(a,b)\\ne(0,0)$, since $F$ and $G$ are linearly independent by evaluation at $e_1$ and $0$.",
+      "id": "row-polynomial-evaluation",
+      "lean_fragment": "let degree : K := (vandermondeTotalDegree v : K)\n  (a * (v first : K) + b * (degree - 1)) *\n    ∏ l ∈ Finset.Icc 2 k, (degree - (l : K))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $n_1=m_1=0$, show that $F(v_\\beta)=0$ for every $\\beta\\in I$.",
+      "id": "case-i-zero-first-coordinate",
+      "lean_fragment": "((n first = 0 ∧ m first = 0) → vanishes 1 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $|n|=|m|$ and $n_1=m_1$, find $a,b\\in K$ with $(a,b)\\ne(0,0)$ such that $(aF+bG)(v_\\beta)=0$ for every $\\beta\\in I$.",
+      "id": "case-ii-equal-degrees",
+      "lean_fragment": "((vandermondeTotalDegree n = vandermondeTotalDegree m ∧ n first = m first) →\n      ∃ a b : K, (a ≠ 0 ∨ b ≠ 0) ∧ vanishes a b)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-82e55c14868b4a40813879909ec3a7c121dbb921",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the fixed row relation in (i) and existence of a nonzero pair of coefficients in (ii). The two row polynomials express the source coordinate functionals up to nonzero normalization and work over both source fields.",
+      "credit": "Markuss G. Ķēniņš and Arthemy V. Kiselev posed Problem 2 on pp. 26–27 of arXiv:2605.27305v2. Definition 5 specifies the matrix. Their Theorems 7 and 13 determine the single-slot coordinate functionals, while Proposition 9(iii), Theorem 16 and Appendix A give complementary determinant arguments.",
+      "motivation": "Problem 2 asks for a concrete dependence explaining vanishing of the complete generalized Vandermonde determinant under two conditions. A relation that vanishes at all column points answers the question as footnote 16 allows.",
+      "statement": "Explain why the determinant vanishes in each case by exhibiting a nontrivial combination of rows that evaluates to zero at every column point.\n\n1. If $n_1=m_1=0$, show that $F(v_\\beta)=0$ for every $\\beta\\in I$.\n2. If $|n|=|m|$ and $n_1=m_1$, find $a,b\\in K$ with $(a,b)\\ne(0,0)$ such that $(aF+bG)(v_\\beta)=0$ for every $\\beta\\in I$.",
+      "title": "Ķēniņš–Kiselev Problem 2 on vanishing of generalized Vandermonde determinants"
+    },
+    "zh": {
+      "contribution": "冻结命题用两个坐标泛函的非零倍数表示行组合。第一问指定一个行多项式，第二问要求一对至少有一项非零的系数同时消去所有列。两问分别覆盖实数域和复数域。",
+      "credit": "问题 2 由 Markuss G. Ķēniņš 与 Arthemy V. Kiselev 在 arXiv:2605.27305v2 第 26–27 页提出。定义 5 给出矩阵，定理 7 与 13 给出单列替换的坐标泛函。命题 9(iii)、定理 16 与附录 A 提供行列式层面的依据。",
+      "motivation": "原题要求解释完全广义 Vandermonde 行列式在两种条件下为何消失。按照脚注 16，给出一个同时消去所有列的非平凡行组合可以回答这个问题。",
+      "statement": "对下列两种情形分别给出一个非平凡的行线性组合，使它在每个列点上的值均为零，从而解释行列式为何消失。\n\n1. 若 $n_1=m_1=0$，证明对每个 $\\beta\\in I$ 有 $F(v_\\beta)=0$。\n2. 若 $|n|=|m|$ 且 $n_1=m_1$，求 $a,b\\in K$，使 $(a,b)\\ne(0,0)$ 且对每个 $\\beta\\in I$ 有 $(aF+bG)(v_\\beta)=0$。",
+      "title": "Ķēniņš 与 Kiselev 的问题 2：广义 Vandermonde 行列式的消失机制"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071127-90DE-KeninsKiselevVandermondeVanishingMechanism",
+  "review_scope": {
+    "boundary_cases": "At k = 1 the product is empty and the retained slots are the other unit slots. Replacement points can coincide. If the shared degree is one and shared first coordinate is zero in (ii), F itself is a witness.",
+    "correspondence": {
+      "conclusion": "The first antecedent implies vanishing of F on every column. The second implies existence of a nonzero coefficient pair giving simultaneous vanishing of aF+bG throughout the columns.",
+      "correspondence": "Each bounded Lean slot maps to its paper column after the two substitutions. Evaluating vandermondeRowValue there evaluates the polynomial with the same coefficients, and its monomial coefficients determine the claimed row relation.",
+      "definitions": "Notation 1 gives the real and complex ground fields. Definition 5 Eq. (17) gives monomial evaluations on exponent vectors. The frozen manuscript defines the two row polynomials from the respective single-slot coordinate functions.",
+      "hypotheses": "The question assumes d at least two and k at least one and permits arbitrary nonnegative monomial exponents. The printed deg_q q is read as the degree of q in the first coordinate, as specified by the prose of (ii).",
+      "reviewer": "site-review-PLhZIMlsOTtmRuiyoBBSjyVR4-MlUcopqoq2IC0VcmI",
+      "scope": "The target covers both clauses for the zero and first-unit slots. Theorem 16 states a degree bound on the new monomials. The full replacement range of Problem 2 is covered by the arbitrary-monomial Theorem 13 together with Theorem 7.",
+      "source_statement": "Problem 2 on pp. 26–27 asks why the determinant of the two-replacement matrix vanishes under (i) and (ii). Footnote 16 accepts a specific dependence among its rows."
+    },
+    "dependencies": "Definition 5 and Theorem 7 identify the monomial evaluation determinant and its falling-factorial form. Theorem 13 Eq. (37) gives the two single-slot coordinate functions. Proposition 9(iii) addresses (i), and Appendix A expands the k = 1 determinant.",
+    "domains": "The dimension and order are naturals satisfying the source lower bounds. The exponent vectors are functions Fin d → ℕ and the coefficient field is separately specialized to ℝ and ℂ.",
+    "nonvacuity": "At d = 2 and k = 1 take n = (0,1) and m = (0,0) for (i). At d = 3 and k = 1 take n = (1,1,0) and m = (1,0,1) for (ii) with nonzero first coordinate and total degree exceeding k. Evaluating F and G at the original 0 and e₁ certifies that a nonzero coefficient pair is a nonzero row combination.",
+    "preparer": "site-publication-82e55c14868b4a40813879909ec3a7c121dbb921",
+    "reviewer": "site-review-PLhZIMlsOTtmRuiyoBBSjyVR4-MlUcopqoq2IC0VcmI",
+    "source_sha256": "658732b3229008d20426355859a014699e8fdb1d7a13304b3766e780af677c20",
+    "target_digest": "0e20fe08fcdc35013d5bae80a17fda91a8f6fdc62c263f973112ef5bab103265"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Markuss G. Ķēniņš",
+      "Arthemy V. Kiselev"
+    ],
+    "locator": "arXiv:2605.27305v2, §2.3, Problem 2(i)–(ii), printed and PDF pp. 26–27, immediately after Eq. (52), including footnote 16.",
+    "path": "README.md",
+    "prior_credit": "Ķēniņš and Kiselev pose Problem 2 and prove Eq. (52), which gives both vanishing claims. Their Proposition 9(iii) explains case (i) by a degree deficiency. Their Theorems 7 and 13 give the two coordinate functionals for the omitted columns $0$ and $e_1$, represented by $G$ and $F$ up to normalization. Case (i) forces the $F$ coordinate to vanish and case (ii) gives equal pairs of coordinates. This yields the two row relations requested here.",
+    "revision": "82e55c14868b4a40813879909ec3a7c121dbb921",
+    "sha256": "658732b3229008d20426355859a014699e8fdb1d7a13304b3766e780af677c20"
+  },
+  "source_digest": "658732b3229008d20426355859a014699e8fdb1d7a13304b3766e780af677c20",
+  "sources": {
+    "README.md": {
+      "sha256": "658732b3229008d20426355859a014699e8fdb1d7a13304b3766e780af677c20"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Total degree of the monomial with exponent vector v. -/\ndef vandermondeTotalDegree {d : ℕ} (v : Fin d → ℕ) : ℕ :=\n  ∑ i : Fin d, v i\n\n/-- Replace the slot of degree zero by m and the first coordinate slot by n. -/\nnoncomputable def vandermondeReplacement {d : ℕ} (first : Fin d)\n    (m n slot : Fin d → ℕ) : Fin d → ℕ := by\n  classical\n  exact\n    if slot = (fun _ => 0) then m\n    else if slot = (fun i => if i = first then 1 else 0) then n\n    else slot\n\n/-- Evaluate the row combination a F + b G at the column with exponent vector v. -/\ndef vandermondeRowValue (K : Type) [Field K] {d : ℕ} (k : ℕ)\n    (first : Fin d) (a b : K) (v : Fin d → ℕ) : K :=\n  let degree : K := (vandermondeTotalDegree v : K)\n  (a * (v first : K) + b * (degree - 1)) *\n    ∏ l ∈ Finset.Icc 2 k, (degree - (l : K))\n\n/-- Evaluate the row relation on every column of the two-replacement matrix. -/\ndef vandermondeVanishingCases (K : Type) [Field K] (d k : ℕ) (hd : 2 ≤ d) : Prop :=\n  let first : Fin d := ⟨0, lt_of_lt_of_le (by decide : 0 < 2) hd⟩\n  ∀ m n : Fin d → ℕ,\n    let vanishes (a b : K) : Prop :=\n      ∀ slot : Fin d → ℕ, vandermondeTotalDegree slot ≤ k →\n        vandermondeRowValue K k first a b (vandermondeReplacement first m n slot) = 0\n    ((n first = 0 ∧ m first = 0) → vanishes 1 0) ∧\n    ((vandermondeTotalDegree n = vandermondeTotalDegree m ∧ n first = m first) →\n      ∃ a b : K, (a ≠ 0 ∨ b ≠ 0) ∧ vanishes a b)\n\n/-- Problem 2(i)–(ii) of arXiv:2605.27305v2, in its row-dependence formulation. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d k : ℕ, ∀ hd : 2 ≤ d, 1 ≤ k →\n    vandermondeVanishingCases ℝ d k hd ∧ vandermondeVanishingCases ℂ d k hd\n",
+    "state": "preparing",
+    "target_digest": "0e20fe08fcdc35013d5bae80a17fda91a8f6fdc62c263f973112ef5bab103265"
+  },
+  "target_id": "proposition"
+}
